@@ -2,8 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#09051d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent">
 
 <title>Happy New Year 2027 | For Araddha ❤️</title>
 
@@ -22,105 +26,71 @@
 
 html {
     scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
 }
 
 body {
     margin: 0;
     min-height: 100vh;
+    min-height: 100svh;
     overflow-x: hidden;
     font-family: Georgia, "Times New Roman", serif;
     color: var(--white);
     background: #09051d;
+    -webkit-tap-highlight-color: transparent;
 }
 
-/* GALAXY BACKGROUND */
+/* GALAXY */
 
 .galaxy {
     position: fixed;
     inset: 0;
-    z-index: -3;
+    z-index: 0;
+    pointer-events: none;
 
     background:
-        radial-gradient(
-            ellipse at 20% 20%,
-            rgba(111,42,180,.45),
-            transparent 45%
-        ),
-        radial-gradient(
-            ellipse at 80% 70%,
-            rgba(12,90,170,.4),
-            transparent 45%
-        ),
-        radial-gradient(
-            ellipse at 60% 40%,
-            rgba(255,55,155,.18),
-            transparent 40%
-        ),
-        linear-gradient(
-            140deg,
-            #050316,
-            #16072c,
-            #031327
-        );
-
-    background-size: 150% 150%;
-    animation: galaxyMove 15s ease-in-out infinite alternate;
+        radial-gradient(ellipse at 20% 20%,
+            rgba(111,42,180,.42), transparent 45%),
+        radial-gradient(ellipse at 80% 70%,
+            rgba(12,90,170,.38), transparent 45%),
+        radial-gradient(ellipse at 60% 40%,
+            rgba(255,55,155,.16), transparent 40%),
+        linear-gradient(140deg,
+            #050316, #16072c, #031327);
 }
 
-@keyframes galaxyMove {
-    from { background-position: 0% 0%; }
-    to { background-position: 100% 100%; }
-}
-
-/* NEW: AURORA WAVES */
+/* LIGHTWEIGHT AURORA */
 
 .aurora {
     position: fixed;
-    inset: -30%;
-    z-index: -2;
+    inset: -20%;
+    z-index: 0;
     pointer-events: none;
-    opacity: .38;
+    opacity: .3;
 
     background:
-        radial-gradient(
-            ellipse at 30% 40%,
-            rgba(0,255,200,.35),
-            transparent 40%
-        ),
-        radial-gradient(
-            ellipse at 70% 55%,
-            rgba(170,80,255,.4),
-            transparent 45%
-        ),
-        radial-gradient(
-            ellipse at 50% 20%,
-            rgba(255,80,180,.25),
-            transparent 40%
-        );
+        radial-gradient(ellipse at 30% 40%,
+            rgba(0,255,200,.32), transparent 40%),
+        radial-gradient(ellipse at 70% 55%,
+            rgba(170,80,255,.35), transparent 45%);
 
-    filter: blur(55px);
-
-    animation: auroraMove 12s ease-in-out infinite alternate;
+    filter: blur(35px);
+    transform: translate3d(0,0,0);
+    animation: auroraMove 14s ease-in-out infinite alternate;
 }
 
 @keyframes auroraMove {
-    0% {
-        transform: translate(-8%, -3%) rotate(-8deg);
+    from {
+        transform: translate3d(-5%, -3%, 0) rotate(-5deg);
     }
-
-    50% {
-        transform: translate(6%, 5%) rotate(8deg);
-    }
-
-    100% {
-        transform: translate(-3%, 8%) rotate(-5deg);
+    to {
+        transform: translate3d(5%, 4%, 0) rotate(5deg);
     }
 }
 
-#stars,
-#fireworks,
-#floating,
-#magic {
+/* CANVAS LAYERS */
+
+canvas.fx {
     position: fixed;
     inset: 0;
     width: 100%;
@@ -128,10 +98,12 @@ body {
     pointer-events: none;
 }
 
-#stars { z-index: 0; }
+#stars { z-index: 1; }
 #floating { z-index: 3; }
 #magic { z-index: 4; }
 #fireworks { z-index: 5; }
+
+/* MAIN */
 
 main {
     position: relative;
@@ -142,30 +114,37 @@ main {
 }
 
 .scene {
+    min-height: 100vh;
     min-height: 100svh;
+
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    padding: 65px 10px;
+
+    padding:
+        max(65px, env(safe-area-inset-top))
+        10px
+        max(65px, env(safe-area-inset-bottom));
 }
 
 .eyebrow {
     font-family: Arial, sans-serif;
     text-transform: uppercase;
-    letter-spacing: 5px;
+    letter-spacing: 4px;
     font-size: 12px;
     color: #f6d4ff;
 }
 
-/* NEW: 3D GOLDEN YEAR */
+/* GOLDEN 3D YEAR */
 
 .year-wrap {
-    perspective: 1000px;
+    perspective: 900px;
+    max-width: 100%;
 }
 
 .year {
-    font-size: clamp(90px, 21vw, 190px);
+    font-size: clamp(75px, 20vw, 180px);
     line-height: 1.1;
     margin: 20px 0;
     font-weight: bold;
@@ -179,56 +158,50 @@ main {
         #f5a623
     );
 
-    background-size: 300% 100%;
+    background-size: 250% 100%;
     color: transparent;
     background-clip: text;
     -webkit-background-clip: text;
 
-    text-shadow: 4px 5px 0 rgba(150,90,20,.2);
-
-    filter: drop-shadow(0 0 20px #ffba4760);
+    filter: drop-shadow(0 0 14px #ffba4760);
 
     animation:
-        shine 4s linear infinite,
-        year3D 6s ease-in-out infinite;
+        shine 5s linear infinite,
+        year3D 7s ease-in-out infinite;
 }
 
 @keyframes shine {
-    to {
-        background-position: -300% 0;
-    }
+    to { background-position: -250% 0; }
 }
 
 @keyframes year3D {
     0%, 100% {
-        transform: rotateY(-10deg) rotateX(4deg)
-                   translateY(0);
+        transform: rotateY(-8deg) translateY(0);
     }
-
     50% {
-        transform: rotateY(10deg) rotateX(-4deg)
-                   translateY(-15px);
+        transform: rotateY(8deg) translateY(-10px);
     }
 }
 
 h1 {
-    font-size: clamp(30px, 7vw, 64px);
+    font-size: clamp(30px, 7vw, 60px);
     margin: 12px 0;
     color: #fff3ca;
-    text-shadow: 0 0 25px #ffb83b88;
+    text-shadow: 0 0 20px #ffb83b77;
 }
 
 .subtitle {
-    font-size: clamp(16px, 3vw, 22px);
+    font-size: clamp(16px, 3vw, 21px);
     line-height: 1.7;
     color: #f4d9ff;
 }
 
-/* NEW: NAME REVEAL */
+/* NAME */
 
 .gradient-name {
-    font-size: clamp(48px, 12vw, 100px);
+    font-size: clamp(44px, 11vw, 90px);
     margin: 15px 0;
+    overflow-wrap: anywhere;
 
     background: linear-gradient(
         90deg,
@@ -244,29 +217,14 @@ h1 {
     background-clip: text;
     -webkit-background-clip: text;
 
-    filter: drop-shadow(0 0 18px #ff68b866);
-
-    animation:
-        shine 6s linear infinite,
-        nameFloat 5s ease-in-out infinite;
-}
-
-@keyframes nameFloat {
-    0%, 100% {
-        transform: translateY(0);
-    }
-
-    50% {
-        transform: translateY(-10px);
-    }
+    filter: drop-shadow(0 0 12px #ff68b866);
+    animation: shine 7s linear infinite;
 }
 
 .name-reveal {
     opacity: 0;
-    transform: scale(.5);
-    transition:
-        opacity 1.4s ease,
-        transform 1.4s cubic-bezier(.2,1.5,.4,1);
+    transform: scale(.7);
+    transition: opacity 1.2s, transform 1.2s;
 }
 
 .name-reveal.visible {
@@ -278,30 +236,27 @@ h1 {
 
 .glass {
     width: min(100%, 650px);
-    padding: clamp(24px, 5vw, 45px);
-    border-radius: 30px;
+    padding: clamp(22px, 5vw, 42px);
+    border-radius: 28px;
 
-    background: linear-gradient(
-        135deg,
-        rgba(255,255,255,.13),
-        rgba(255,255,255,.035)
-    );
-
-    border: 1px solid rgba(255,255,255,.23);
+    background: rgba(35, 18, 65, .82);
+    border: 1px solid rgba(255,255,255,.22);
 
     box-shadow:
-        0 25px 70px rgba(0,0,0,.35),
-        inset 0 1px 0 rgba(255,255,255,.2);
-
-    backdrop-filter: blur(14px);
+        0 20px 55px rgba(0,0,0,.32),
+        inset 0 1px 0 rgba(255,255,255,.18);
 }
+
+/* BUTTONS */
 
 button {
     cursor: pointer;
     border: 0;
     border-radius: 50px;
-    padding: 15px 28px;
-    margin: 12px;
+    padding: 15px 25px;
+    min-height: 48px;
+    max-width: 100%;
+
     font-size: 15px;
     font-weight: bold;
     color: #281333;
@@ -313,16 +268,13 @@ button {
         #b6dfff
     );
 
-    box-shadow: 0 0 24px #ff9ed855;
-
-    transition:
-        transform .25s,
-        box-shadow .25s;
+    box-shadow: 0 0 20px #ff9ed855;
+    transition: transform .2s, box-shadow .2s;
+    touch-action: manipulation;
 }
 
-button:hover {
-    transform: translateY(-4px) scale(1.04);
-    box-shadow: 0 0 35px #ff9ed899;
+button:active {
+    transform: scale(.96);
 }
 
 button:focus-visible {
@@ -330,20 +282,16 @@ button:focus-visible {
     outline-offset: 4px;
 }
 
-button:active {
-    transform: scale(.97);
-}
-
 /* ENVELOPE */
 
 .envelope-area {
-    width: min(85vw, 330px);
-    height: 220px;
+    width: min(85vw, 320px);
+    height: 215px;
     position: relative;
-    margin: 35px auto;
+    margin: 30px auto;
     perspective: 800px;
     cursor: pointer;
-    filter: drop-shadow(0 20px 30px #0007);
+    touch-action: manipulation;
 }
 
 .envelope {
@@ -354,7 +302,6 @@ button:active {
         #ffc7e6,
         #c795ff
     );
-
     border-radius: 8px;
 }
 
@@ -371,7 +318,7 @@ button:active {
 
     clip-path: polygon(0 0, 50% 58%, 100% 0);
     transform-origin: top;
-    transition: transform 1s ease;
+    transition: transform .9s ease;
     z-index: 3;
 }
 
@@ -398,7 +345,6 @@ button:active {
 .envelope-front {
     position: absolute;
     inset: 0;
-
     background: linear-gradient(
         160deg,
         #f7b6e0,
@@ -412,7 +358,6 @@ button:active {
         100% 100%,
         0 100%
     );
-
     z-index: 2;
 }
 
@@ -428,15 +373,13 @@ button:active {
 
     display: grid;
     place-items: center;
-
-    font-size: 24px;
+    font-size: 22px;
     z-index: 1;
-
-    transition: transform 1s ease .35s;
+    transition: transform .9s ease .25s;
 }
 
 .envelope.open .letter-peek {
-    transform: translateY(-105px);
+    transform: translateY(-95px);
 }
 
 /* LETTER */
@@ -445,7 +388,7 @@ button:active {
     display: none;
     width: min(100%, 650px);
     margin-top: 25px;
-    padding: clamp(25px, 5vw, 45px);
+    padding: clamp(22px, 5vw, 42px);
     border-radius: 22px;
 
     background: linear-gradient(
@@ -456,22 +399,19 @@ button:active {
 
     color: #57314f;
     text-align: center;
-
-    box-shadow: 0 15px 65px #ff93ca55;
-
-    animation: letterReveal 1.1s ease both;
+    box-shadow: 0 15px 55px #ff93ca44;
 }
 
 .letter.show {
     display: block;
+    animation: letterReveal .9s ease both;
 }
 
 @keyframes letterReveal {
     from {
         opacity: 0;
-        transform: translateY(40px) scale(.9);
+        transform: translateY(25px) scale(.96);
     }
-
     to {
         opacity: 1;
         transform: translateY(0) scale(1);
@@ -480,12 +420,12 @@ button:active {
 
 .letter h2 {
     color: #b44c8b;
-    font-size: clamp(23px, 5vw, 35px);
+    font-size: clamp(23px, 5vw, 34px);
 }
 
 .letter p {
     font-size: clamp(16px, 2.8vw, 19px);
-    line-height: 1.85;
+    line-height: 1.8;
 }
 
 .highlight {
@@ -500,26 +440,15 @@ button:active {
 }
 
 .final-title {
-    font-size: clamp(38px, 9vw, 75px);
-
-    background: linear-gradient(
-        90deg,
-        #ffe79b,
-        #ff9dd8,
-        #9be5ff
-    );
-
-    color: transparent;
-    background-clip: text;
-    -webkit-background-clip: text;
-
-    filter: drop-shadow(0 0 18px #ffb6db88);
+    font-size: clamp(38px, 9vw, 70px);
+    color: #ffe79b;
+    text-shadow: 0 0 20px #ffb6db88;
 }
 
 .reveal {
     opacity: 0;
-    transform: translateY(35px);
-    transition: opacity 1s, transform 1s;
+    transform: translateY(25px);
+    transition: opacity .9s, transform .9s;
 }
 
 .reveal.visible {
@@ -529,11 +458,11 @@ button:active {
 
 .music-button {
     position: fixed;
-    top: 15px;
-    right: 15px;
+    top: max(12px, env(safe-area-inset-top));
+    right: max(12px, env(safe-area-inset-right));
     z-index: 10;
-    padding: 12px 18px;
-    margin: 0;
+    padding: 10px 15px;
+    min-height: 44px;
     font-size: 13px;
 }
 
@@ -544,9 +473,11 @@ button:active {
     padding: 20px;
 }
 
+/* IPHONE SMALL SCREENS */
+
 @media (max-width: 480px) {
     .scene {
-        padding: 55px 8px;
+        padding: 75px 8px 55px;
     }
 
     .eyebrow {
@@ -556,12 +487,25 @@ button:active {
     .envelope-area {
         height: 190px;
     }
+
+    .glass {
+        border-radius: 22px;
+    }
+
+    button {
+        font-size: 14px;
+    }
 }
 
+/* REDUCED MOTION */
+
 @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
+    *,
+    *::before,
+    *::after {
         animation-duration: .01ms !important;
         transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
     }
 
     .reveal,
@@ -578,10 +522,10 @@ button:active {
 <div class="galaxy"></div>
 <div class="aurora"></div>
 
-<canvas id="stars"></canvas>
-<canvas id="fireworks"></canvas>
-<canvas id="floating"></canvas>
-<canvas id="magic"></canvas>
+<canvas class="fx" id="stars"></canvas>
+<canvas class="fx" id="floating"></canvas>
+<canvas class="fx" id="magic"></canvas>
+<canvas class="fx" id="fireworks"></canvas>
 
 <button class="music-button" id="musicBtn" type="button">
     🎵 Music: OFF
@@ -589,13 +533,8 @@ button:active {
 
 <main>
 
-<!-- SCENE 1 -->
-
 <section class="scene" id="intro">
-
-    <div class="eyebrow">
-        A Magical New Beginning
-    </div>
+    <div class="eyebrow">A Magical New Beginning</div>
 
     <div class="year-wrap">
         <div class="year">2027</div>
@@ -611,18 +550,11 @@ button:active {
     <button type="button" id="beginBtn">
         ✨ Begin the Magic
     </button>
-
 </section>
 
-<!-- SCENE 2 -->
-
 <section class="scene" id="sister">
-
     <div class="glass reveal">
-
-        <div class="eyebrow">
-            To My Precious Sister
-        </div>
+        <div class="eyebrow">To My Precious Sister</div>
 
         <div class="gradient-name name-reveal">
             Araddha
@@ -634,22 +566,15 @@ button:active {
             endless happiness and love.
         </p>
 
-        <p style="font-size:35px">
-            💗 🌸 ✨ 💖
-        </p>
+        <p style="font-size:35px">💗 🌸 ✨ 💖</p>
 
         <button type="button" id="letterBtn">
             💌 A Special Letter For You
         </button>
-
     </div>
-
 </section>
 
-<!-- SCENE 3 -->
-
 <section class="scene" id="message">
-
     <div class="eyebrow reveal">
         A Message From My Heart
     </div>
@@ -658,24 +583,16 @@ button:active {
         For You, Araddha 💗
     </h1>
 
-    <div
-        class="envelope-area"
-        id="envelopeArea"
-        role="button"
-        tabindex="0"
-        aria-label="Open your special letter"
-    >
+    <div class="envelope-area"
+         id="envelopeArea"
+         role="button"
+         tabindex="0"
+         aria-label="Open your special letter">
 
         <div class="envelope" id="envelope">
-
-            <div class="letter-peek">
-                For Araddha 💌
-            </div>
-
+            <div class="letter-peek">For Araddha 💌</div>
             <div class="envelope-front"></div>
-
         </div>
-
     </div>
 
     <p id="openHint" class="subtitle">
@@ -683,16 +600,9 @@ button:active {
     </p>
 
     <article class="letter" id="letter">
+        <h2>To My Precious Sister, Araddha ❤️</h2>
 
-        <h2>
-            To My Precious Sister, Araddha ❤️
-        </h2>
-
-        <p>
-            <strong>
-                Happy New Year 2027! 🎆✨
-            </strong>
-        </p>
+        <p><strong>Happy New Year 2027! 🎆✨</strong></p>
 
         <p>
             As this new year begins, I want to say
@@ -722,17 +632,11 @@ button:active {
         <button type="button" id="finalBtn">
             🎆 One Last Surprise
         </button>
-
     </article>
-
 </section>
 
-<!-- SCENE 4 -->
-
 <section class="scene" id="finale">
-
     <div class="glass reveal">
-
         <div class="eyebrow">
             A Beautiful New Chapter
         </div>
@@ -741,9 +645,7 @@ button:active {
             Happy New Year<br>2027!
         </h2>
 
-        <div class="gradient-name">
-            Araddha
-        </div>
+        <div class="gradient-name">Araddha</div>
 
         <p class="subtitle">
             May your smile shine brighter than
@@ -761,9 +663,7 @@ button:active {
         <button type="button" id="replayBtn">
             💗 Replay Card
         </button>
-
     </div>
-
 </section>
 
 <div class="footer">
@@ -775,7 +675,19 @@ button:active {
 <script>
 "use strict";
 
-/* CANVAS SETUP */
+/* IPHONE PERFORMANCE SETTINGS */
+
+const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+).matches;
+
+const smallScreen = window.matchMedia(
+    "(max-width: 600px)"
+).matches;
+
+const MAX_FIRE = smallScreen ? 350 : 750;
+const MAX_MAGIC = smallScreen ? 100 : 200;
+const MAX_FLOAT = smallScreen ? 16 : 30;
 
 const starCanvas = document.getElementById("stars");
 const fireCanvas = document.getElementById("fireworks");
@@ -787,8 +699,8 @@ const fireCtx = fireCanvas.getContext("2d");
 const floatCtx = floatCanvas.getContext("2d");
 const magicCtx = magicCanvas.getContext("2d");
 
-let W = window.innerWidth;
-let H = window.innerHeight;
+let W = 0;
+let H = 0;
 
 let stars = [];
 let particles = [];
@@ -799,13 +711,12 @@ let shootingStars = [];
 let lastTime = 0;
 let lastFirework = 0;
 let lastShootingStar = 0;
+let lastFloater = 0;
+let lastMagic = 0;
+
 let celebrationUntil = 0;
-
-const reducedMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)"
-).matches;
-
-const mobile = window.innerWidth < 600;
+let animationId = null;
+let running = false;
 
 function random(min, max) {
     return min + Math.random() * (max - min);
@@ -817,7 +728,7 @@ function resize() {
 
     const dpr = Math.min(
         window.devicePixelRatio || 1,
-        2
+        smallScreen ? 1.5 : 2
     );
 
     [
@@ -826,38 +737,28 @@ function resize() {
         floatCanvas,
         magicCanvas
     ].forEach(canvas => {
-
         canvas.width = Math.round(W * dpr);
         canvas.height = Math.round(H * dpr);
-
-        canvas.style.width = W + "px";
-        canvas.style.height = H + "px";
 
         canvas.getContext("2d").setTransform(
             dpr, 0, 0, dpr, 0, 0
         );
     });
 
-    stars = Array.from(
-        {
-            length: Math.min(
-                mobile ? 90 : 160,
-                Math.floor(W * H / 6500)
-            )
-        },
-        () => ({
-            x: Math.random() * W,
-            y: Math.random() * H,
-            r: random(.4, 1.6),
-            phase: random(0, Math.PI * 2)
-        })
-    );
+    const count = smallScreen ? 65 : 120;
+
+    stars = Array.from({length: count}, () => ({
+        x: random(0, W),
+        y: random(0, H),
+        r: random(.4, 1.4),
+        phase: random(0, Math.PI * 2)
+    }));
 }
 
 window.addEventListener("resize", resize);
 resize();
 
-/* FIREWORKS WITH TRAILS */
+/* FIREWORKS */
 
 function firework(x, y, heart = false) {
     const colors = [
@@ -865,13 +766,12 @@ function firework(x, y, heart = false) {
         "#ff72bf",
         "#a978ff",
         "#72d9ff",
-        "#ffffff",
-        "#ff8855"
+        "#ffffff"
     ];
 
     const count = reducedMotion
-        ? 12
-        : mobile ? 35 : 65;
+        ? 8
+        : smallScreen ? 25 : 48;
 
     const color = colors[
         Math.floor(Math.random() * colors.length)
@@ -879,24 +779,22 @@ function firework(x, y, heart = false) {
 
     for (let i = 0; i < count; i++) {
         const angle = Math.PI * 2 * i / count;
-        const speed = random(1.5, 5);
+        const speed = random(1.5, 4.5);
 
         let vx;
         let vy;
 
         if (heart) {
             const t = angle;
-
             const hx = 16 * Math.pow(Math.sin(t), 3);
-
             const hy =
                 13 * Math.cos(t)
                 - 5 * Math.cos(2 * t)
                 - 2 * Math.cos(3 * t)
                 - Math.cos(4 * t);
 
-            vx = hx * .23;
-            vy = -hy * .23;
+            vx = hx * .2;
+            vy = -hy * .2;
         } else {
             vx = Math.cos(angle) * speed;
             vy = Math.sin(angle) * speed;
@@ -906,32 +804,33 @@ function firework(x, y, heart = false) {
             x, y,
             oldX: x,
             oldY: y,
-            vx,
-            vy,
+            vx, vy,
             life: 1,
-            decay: random(.009, .018),
-            size: random(1.3, 3),
+            decay: random(.012, .025),
+            size: random(1, 2.5),
             color: heart ? "#ff72bf" : color
         });
     }
 
-    if (particles.length > (mobile ? 450 : 950)) {
+    if (particles.length > MAX_FIRE) {
         particles.splice(
             0,
-            particles.length - (mobile ? 450 : 950)
+            particles.length - MAX_FIRE
         );
     }
 }
 
-function burst(count = 5, heart = false) {
+function burst(count = 4, heart = false) {
     for (let i = 0; i < count; i++) {
         setTimeout(() => {
+            if (document.hidden) return;
+
             firework(
                 random(W * .15, W * .85),
                 random(H * .1, H * .6),
                 heart && i % 2 === 0
             );
-        }, i * 230);
+        }, i * 250);
     }
 }
 
@@ -941,10 +840,14 @@ function addShootingStar() {
     shootingStars.push({
         x: random(-100, W * .7),
         y: random(0, H * .35),
-        vx: random(7, 13),
-        vy: random(3, 6),
+        vx: random(7, 11),
+        vy: random(3, 5),
         life: 1
     });
+
+    if (shootingStars.length > 5) {
+        shootingStars.shift();
+    }
 }
 
 /* FLOATING HEARTS AND SAKURA */
@@ -957,41 +860,43 @@ function addFloater() {
 
     floaters.push({
         x: random(0, W),
-        y: H + 40,
-        speed: random(.5, 1.6),
-        drift: random(-.5, .5),
-        size: random(15, 28),
-        alpha: random(.45, .85),
+        y: H + 30,
+        speed: random(.5, 1.2),
+        drift: random(-.4, .4),
+        size: random(14, 24),
+        alpha: random(.4, .8),
         symbol: symbols[
             Math.floor(Math.random() * symbols.length)
         ]
     });
 
-    if (floaters.length > 30) {
+    if (floaters.length > MAX_FLOAT) {
         floaters.shift();
     }
 }
 
-/* GOLDEN DUST AND CRYSTAL PARTICLES */
+/* GOLDEN DUST */
 
 function addMagicParticle(x, y, burstMode = false) {
     magicParticles.push({
-        x,
-        y,
+        x, y,
         vx: random(-2, 2),
         vy: burstMode
             ? random(-3, 2)
-            : random(-.8, .8),
+            : random(-.6, .6),
         life: 1,
-        decay: random(.008, .025),
-        size: random(1, 4),
+        decay: random(.012, .03),
+        size: random(1, 3),
         color: Math.random() > .5
             ? "#ffd76b"
             : "#a9f5ff"
     });
 
-    if (magicParticles.length > 250) {
-        magicParticles.shift();
+    if (magicParticles.length > MAX_MAGIC) {
+        magicParticles.splice(
+            0,
+            magicParticles.length - MAX_MAGIC
+        );
     }
 }
 
@@ -1003,7 +908,7 @@ function envelopeSparkles() {
     const x = rect.left + rect.width / 2;
     const y = rect.top + rect.height / 2;
 
-    for (let i = 0; i < 90; i++) {
+    for (let i = 0; i < (smallScreen ? 35 : 70); i++) {
         addMagicParticle(x, y, true);
     }
 
@@ -1013,6 +918,8 @@ function envelopeSparkles() {
 /* ANIMATION LOOP */
 
 function animate(time) {
+    if (!running) return;
+
     const dt = Math.min(
         (time - lastTime) / 16.67 || 1,
         2
@@ -1025,51 +932,50 @@ function animate(time) {
     floatCtx.clearRect(0, 0, W, H);
     magicCtx.clearRect(0, 0, W, H);
 
-    /* TWINKLING STARS */
+    /* STARS */
 
     for (const s of stars) {
         const alpha =
             .3 + .7 *
-            (Math.sin(time * .0015 + s.phase) + 1) / 2;
+            (Math.sin(time * .0012 + s.phase) + 1) / 2;
 
         starCtx.fillStyle =
             `rgba(255,255,255,${alpha})`;
 
         starCtx.beginPath();
-        starCtx.arc(
-            s.x, s.y, s.r,
-            0, Math.PI * 2
-        );
+        starCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
         starCtx.fill();
     }
 
     /* AUTO EFFECTS */
 
     if (!reducedMotion) {
-        if (time - lastFirework > 1800) {
+        if (time - lastFirework > (smallScreen ? 2600 : 1900)) {
             firework(
                 random(W * .15, W * .85),
                 random(H * .1, H * .55),
-                Math.random() > .7
+                Math.random() > .75
             );
 
             lastFirework = time;
         }
 
-        if (time - lastShootingStar > 3500) {
+        if (time - lastShootingStar > 4500) {
             addShootingStar();
             lastShootingStar = time;
         }
 
-        if (Math.random() < .05) {
+        if (time - lastFloater > 450) {
             addFloater();
+            lastFloater = time;
         }
 
-        if (Math.random() < .12) {
+        if (time - lastMagic > 130) {
             addMagicParticle(
                 random(0, W),
                 random(0, H)
             );
+            lastMagic = time;
         }
     }
 
@@ -1077,16 +983,18 @@ function animate(time) {
 
     if (
         time < celebrationUntil &&
-        Math.random() < .07
+        time - lastFirework > 350
     ) {
         firework(
             random(W * .1, W * .9),
             random(H * .1, H * .6),
             Math.random() > .5
         );
+
+        lastFirework = time;
     }
 
-    /* FIREWORK PARTICLES */
+    /* FIREWORK TRAILS */
 
     particles = particles.filter(p => p.life > 0);
 
@@ -1108,64 +1016,37 @@ function animate(time) {
         fireCtx.moveTo(p.oldX, p.oldY);
         fireCtx.lineTo(p.x, p.y);
         fireCtx.stroke();
-
-        fireCtx.fillStyle = p.color;
-        fireCtx.beginPath();
-        fireCtx.arc(
-            p.x, p.y,
-            p.size * .65,
-            0, Math.PI * 2
-        );
-        fireCtx.fill();
     }
 
     fireCtx.globalAlpha = 1;
 
     /* SHOOTING STARS */
 
-    shootingStars = shootingStars.filter(
-        s => s.life > 0
-    );
+    shootingStars = shootingStars.filter(s => s.life > 0);
 
     for (const s of shootingStars) {
         s.x += s.vx * dt;
         s.y += s.vy * dt;
-        s.life -= .012 * dt;
+        s.life -= .015 * dt;
 
-        const gradient =
-            fireCtx.createLinearGradient(
-                s.x, s.y,
-                s.x - s.vx * 12,
-                s.y - s.vy * 12
-            );
-
-        gradient.addColorStop(
-            0,
-            `rgba(255,255,255,${Math.max(0,s.life)})`
-        );
-
-        gradient.addColorStop(
-            1,
-            "rgba(255,255,255,0)"
-        );
-
-        fireCtx.strokeStyle = gradient;
+        fireCtx.globalAlpha = Math.max(0, s.life);
+        fireCtx.strokeStyle = "#ffffff";
         fireCtx.lineWidth = 2;
 
         fireCtx.beginPath();
         fireCtx.moveTo(s.x, s.y);
         fireCtx.lineTo(
-            s.x - s.vx * 12,
-            s.y - s.vy * 12
+            s.x - s.vx * 10,
+            s.y - s.vy * 10
         );
         fireCtx.stroke();
     }
 
-    /* FLOATING HEARTS AND FLOWERS */
+    fireCtx.globalAlpha = 1;
 
-    floaters = floaters.filter(
-        f => f.y > -50
-    );
+    /* FLOATERS */
+
+    floaters = floaters.filter(f => f.y > -40);
 
     for (const f of floaters) {
         f.y -= f.speed * dt;
@@ -1173,20 +1054,14 @@ function animate(time) {
 
         floatCtx.globalAlpha = f.alpha;
         floatCtx.font = `${f.size}px Arial`;
-        floatCtx.fillText(
-            f.symbol,
-            f.x,
-            f.y
-        );
+        floatCtx.fillText(f.symbol, f.x, f.y);
     }
 
     floatCtx.globalAlpha = 1;
 
-    /* GOLDEN DUST */
+    /* MAGIC PARTICLES */
 
-    magicParticles = magicParticles.filter(
-        p => p.life > 0
-    );
+    magicParticles = magicParticles.filter(p => p.life > 0);
 
     for (const p of magicParticles) {
         p.x += p.vx * dt;
@@ -1198,21 +1073,45 @@ function animate(time) {
 
         magicCtx.beginPath();
         magicCtx.arc(
-            p.x,
-            p.y,
-            p.size,
-            0,
-            Math.PI * 2
+            p.x, p.y, p.size,
+            0, Math.PI * 2
         );
         magicCtx.fill();
     }
 
     magicCtx.globalAlpha = 1;
 
-    requestAnimationFrame(animate);
+    animationId = requestAnimationFrame(animate);
 }
 
-requestAnimationFrame(animate);
+/* BATTERY SAVER */
+
+function startAnimation() {
+    if (running || document.hidden) return;
+
+    running = true;
+    lastTime = performance.now();
+    animationId = requestAnimationFrame(animate);
+}
+
+function stopAnimation() {
+    running = false;
+
+    if (animationId !== null) {
+        cancelAnimationFrame(animationId);
+        animationId = null;
+    }
+}
+
+document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+        stopAnimation();
+    } else {
+        startAnimation();
+    }
+});
+
+startAnimation();
 
 /* SCROLL REVEAL */
 
@@ -1232,7 +1131,7 @@ const observer = new IntersectionObserver(
             }
         });
     },
-    { threshold: .12 }
+    { threshold: .1 }
 );
 
 document.querySelectorAll(".reveal").forEach(
@@ -1249,7 +1148,7 @@ function goTo(id) {
 
 document.getElementById("beginBtn")
 .addEventListener("click", () => {
-    burst(6);
+    burst(5);
     goTo("sister");
 });
 
@@ -1273,7 +1172,6 @@ function openLetter() {
         "A little message, straight from my heart ❤️";
 
     envelopeSparkles();
-    burst(4, true);
 
     setTimeout(() => {
         document.getElementById("letter")
@@ -1281,55 +1179,47 @@ function openLetter() {
 
         document.getElementById("letter")
             .scrollIntoView({
-                behavior: reducedMotion
-                    ? "auto"
-                    : "smooth",
+                behavior: reducedMotion ? "auto" : "smooth",
                 block: "center"
             });
-    }, 1050);
+    }, reducedMotion ? 100 : 950);
 }
 
 const envelopeArea =
     document.getElementById("envelopeArea");
 
-envelopeArea.addEventListener(
-    "click",
-    openLetter
-);
+envelopeArea.addEventListener("click", openLetter);
 
-envelopeArea.addEventListener(
-    "keydown",
-    event => {
-        if (
-            event.key === "Enter" ||
-            event.key === " "
-        ) {
-            event.preventDefault();
-            openLetter();
-        }
+envelopeArea.addEventListener("keydown", event => {
+    if (
+        event.key === "Enter" ||
+        event.key === " "
+    ) {
+        event.preventDefault();
+        openLetter();
     }
-);
+});
 
 document.getElementById("finalBtn")
 .addEventListener("click", () => {
-    celebrationUntil = performance.now() + 5000;
-    burst(12, true);
+    celebrationUntil = performance.now() + 4500;
+    burst(8, true);
     goTo("finale");
 });
 
 document.getElementById("celebrateBtn")
 .addEventListener("click", () => {
-    celebrationUntil = performance.now() + 5000;
-    burst(15, true);
+    celebrationUntil = performance.now() + 4500;
+    burst(10, true);
 });
 
 document.getElementById("replayBtn")
 .addEventListener("click", () => {
     goTo("intro");
-    burst(5);
+    burst(4);
 });
 
-/* MUSIC */
+/* SAFARI AUDIO */
 
 let audioContext = null;
 let musicTimer = null;
@@ -1344,7 +1234,9 @@ const melody = [
 ];
 
 function playNote(frequency) {
-    if (!audioContext) return;
+    if (!audioContext || audioContext.state !== "running") {
+        return;
+    }
 
     const osc = audioContext.createOscillator();
     const gain = audioContext.createGain();
@@ -1355,35 +1247,35 @@ function playNote(frequency) {
     const now = audioContext.currentTime;
 
     gain.gain.setValueAtTime(.0001, now);
-
     gain.gain.exponentialRampToValueAtTime(
-        .045,
-        now + .08
+        .04, now + .08
     );
-
     gain.gain.exponentialRampToValueAtTime(
-        .0001,
-        now + .5
+        .0001, now + .45
     );
 
     osc.connect(gain);
     gain.connect(audioContext.destination);
 
     osc.start(now);
-    osc.stop(now + .52);
+    osc.stop(now + .48);
 }
 
-const musicBtn =
-    document.getElementById("musicBtn");
+const musicBtn = document.getElementById("musicBtn");
 
 musicBtn.addEventListener("click", async () => {
     if (!musicOn) {
         try {
             if (!audioContext) {
-                audioContext = new (
+                const AudioClass =
                     window.AudioContext ||
-                    window.webkitAudioContext
-                )();
+                    window.webkitAudioContext;
+
+                if (!AudioClass) {
+                    throw new Error("Audio unsupported");
+                }
+
+                audioContext = new AudioClass();
             }
 
             await audioContext.resume();
@@ -1391,40 +1283,34 @@ musicBtn.addEventListener("click", async () => {
             musicOn = true;
             musicBtn.textContent = "🎵 Music: ON";
 
-            playNote(
-                melody[noteIndex++ % melody.length]
-            );
+            playNote(melody[noteIndex++ % melody.length]);
 
             musicTimer = setInterval(() => {
-                playNote(
-                    melody[noteIndex++ % melody.length]
-                );
+                playNote(melody[noteIndex++ % melody.length]);
             }, 520);
 
         } catch (error) {
-            musicBtn.textContent =
-                "🎵 Music Unavailable";
+            musicBtn.textContent = "🎵 Music Unavailable";
         }
     } else {
         musicOn = false;
-
         clearInterval(musicTimer);
         musicTimer = null;
 
         if (audioContext) {
-            audioContext.suspend();
+            await audioContext.suspend();
         }
 
         musicBtn.textContent = "🎵 Music: OFF";
     }
 });
 
-/* INITIAL WELCOME */
+/* INITIAL FIREWORKS */
 
 window.addEventListener("load", () => {
-    setTimeout(() => {
-        burst(7, true);
-    }, 500);
+    if (!reducedMotion) {
+        setTimeout(() => burst(5, true), 500);
+    }
 });
 
 </script>
